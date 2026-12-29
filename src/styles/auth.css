@@ -1,0 +1,289 @@
+/* ==========================================================================
+   SpecGuard Auth & Profile Pages — GitHub Dark × Google DeepMind
+   ========================================================================== */
+
+.auth-shell {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 65% 45% at 50% 0%, rgba(88, 166, 255, 0.08), transparent 65%),
+    var(--sg-bg);
+  display: flex;
+  flex-direction: column;
+}
+
+.page-topbar {
+  height: var(--header-h);
+  padding: 0 var(--space-6);
+  border-bottom: 1px solid var(--sg-border);
+  background: rgba(13, 17, 23, 0.88);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.page-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.auth-main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-8) var(--space-4);
+}
+
+.auth-card {
+  width: min(440px, 100%);
+  background: var(--sg-surface);
+  border: 1px solid var(--sg-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-8);
+  box-shadow: var(--sg-card-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: var(--space-1);
+  background: var(--sg-bg);
+  border: 1px solid var(--sg-border);
+  border-radius: var(--radius-md);
+  gap: var(--space-1);
+}
+
+.auth-tab {
+  padding: var(--space-2);
+  border: none;
+  background: transparent;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--sg-text-secondary);
+}
+
+.auth-tab.active {
+  background: var(--sg-surface-elevated);
+  color: var(--sg-text);
+}
+
+.auth-head h1 {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.auth-head p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--sg-text-secondary);
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--sg-text-secondary);
+}
+
+.field-input {
+  width: 100%;
+  padding: 10px var(--space-3);
+  background: var(--sg-bg);
+  border: 1px solid var(--sg-border);
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  color: var(--sg-text);
+  outline: none;
+}
+
+.field-input:focus {
+  border-color: var(--sg-accent);
+}
+
+.form-alert {
+  padding: 10px var(--space-3);
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.form-alert.error {
+  background: var(--sg-rose-dim);
+  border: 1px solid rgba(248, 81, 73, 0.35);
+  color: var(--sg-rose);
+}
+
+.form-alert.success {
+  background: var(--sg-success-dim);
+  border: 1px solid rgba(63, 185, 80, 0.35);
+  color: var(--sg-success);
+}
+
+/* Profile Page */
+.profile-main {
+  max-width: 960px;
+  width: 100%;
+  margin: 0 auto;
+  padding: var(--space-8) var(--space-6) var(--space-12);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.profile-hero-card {
+  background: var(--sg-surface);
+  border: 1px solid var(--sg-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.profile-identity {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.avatar-circle {
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-pill);
+  background: var(--sg-accent-dim);
+  border: 1px solid rgba(88, 166, 255, 0.35);
+  color: var(--sg-accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.avatar-circle.sm {
+  width: 30px;
+  height: 30px;
+  font-size: 12px;
+}
+
+.profile-identity h1 {
+  margin: 0 0 4px;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.profile-identity p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--sg-text-secondary);
+}
+
+.profile-badge {
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 500;
+  background: var(--sg-accent-dim);
+  border: 1px solid rgba(88, 166, 255, 0.3);
+  color: var(--sg-accent);
+}
+
+.profile-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-6);
+}
+
+.profile-card {
+  background: var(--sg-surface);
+  border: 1px solid var(--sg-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.profile-card.full {
+  grid-column: 1 / -1;
+}
+
+.profile-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.profile-card h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.profile-card-desc {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--sg-text-secondary);
+}
+
+.danger-card {
+  border-color: rgba(248, 81, 73, 0.35);
+}
+
+.btn-danger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: 8px 14px;
+  background: var(--sg-rose-dim);
+  color: var(--sg-rose);
+  border: 1px solid rgba(248, 81, 73, 0.4);
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.btn-danger:hover {
+  background: rgba(248, 81, 73, 0.2);
+}
+
+@media (max-width: 820px) {
+  .profile-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-hero-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

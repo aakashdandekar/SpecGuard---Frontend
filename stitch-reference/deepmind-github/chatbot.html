@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SpecGuard AI</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "primary-container": "#58a6ff",
+            "inverse-primary": "#0060aa",
+            "surface-container": "#1c2026",
+            "surface-tint": "#a2c9ff",
+            "on-tertiary-fixed-variant": "#614000",
+            "primary-fixed-dim": "#a2c9ff",
+            "on-secondary-fixed": "#002105",
+            "surface-container-high": "#262a31",
+            "surface-container-lowest": "#0a0e14",
+            "on-tertiary": "#432c00",
+            "secondary-fixed-dim": "#67df70",
+            "surface": "#10141a",
+            "surface-container-highest": "#31353c",
+            "on-error-container": "#ffdad6",
+            "tertiary-fixed-dim": "#ffba42",
+            "tertiary-container": "#da9600",
+            "surface-container-low": "#181c22",
+            "outline-variant": "#414752",
+            "primary": "#a2c9ff",
+            "inverse-surface": "#dfe2eb",
+            "on-primary-fixed": "#001c38",
+            "tertiary": "#ffba42",
+            "background": "#10141a",
+            "on-secondary": "#00390d",
+            "tertiary-fixed": "#ffddaf",
+            "on-primary-fixed-variant": "#004882",
+            "on-surface-variant": "#c0c7d4",
+            "secondary": "#67df70",
+            "outline": "#8b919d",
+            "surface-dim": "#10141a",
+            "on-secondary-container": "#00320a",
+            "surface-variant": "#31353c",
+            "on-secondary-fixed-variant": "#005317",
+            "error-container": "#93000a",
+            "primary-fixed": "#d3e4ff",
+            "on-primary-container": "#003a6b",
+            "secondary-fixed": "#83fc89",
+            "surface-bright": "#353940",
+            "on-tertiary-fixed": "#281800",
+            "on-error": "#690005",
+            "on-tertiary-container": "#4f3400",
+            "on-primary": "#00315c",
+            "on-surface": "#dfe2eb",
+            "secondary-container": "#27a640",
+            "inverse-on-surface": "#2d3137",
+            "on-background": "#dfe2eb",
+            "error": "#ffb4ab"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-lg": "1.5rem",
+            "space-md": "1rem",
+            "gutter": "1.5rem",
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2.5rem",
+            "margin": "2rem"
+          },
+          "fontFamily": {
+            "headline-md": ["Space Grotesk"],
+            "display-lg": ["Space Grotesk"],
+            "body-lg": ["Inter"],
+            "display-lg-mobile": ["Space Grotesk"],
+            "headline-lg-mobile": ["Space Grotesk"],
+            "label-lg": ["Inter"],
+            "headline-lg": ["Space Grotesk"],
+            "label-sm": ["Inter"],
+            "body-sm": ["Inter"],
+            "body-md": ["Inter"],
+            "label-md": ["Inter"],
+            "headline-sm": ["Space Grotesk"]
+          },
+          "fontSize": {
+            "headline-md": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "500" }],
+            "display-lg": ["56px", { "lineHeight": "64px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "display-lg-mobile": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "headline-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "600" }],
+            "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background h-screen w-screen overflow-hidden flex antialiased selection:bg-primary-container selection:text-on-primary-container">
+<!-- Left Claude-style Sidebar -->
+<aside class="w-64 shrink-0 h-full bg-surface-container-low border-r border-outline-variant flex flex-col justify-between transition-all duration-200" id="sidebar">
+<!-- Top Section -->
+<div class="p-3 flex flex-col gap-3">
+<!-- Top Row: Logo + Wordmark + Collapse Toggle -->
+<div class="flex items-center justify-between px-2 py-1.5">
+<a class="flex items-center gap-2.5 text-on-surface hover:opacity-90 transition-opacity" href="#">
+<div class="w-7 h-7 rounded-lg bg-inverse-primary/20 border border-primary-container/40 flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined text-[18px]">shield</span>
+</div>
+<span class="font-headline-sm text-headline-sm font-semibold tracking-tight text-on-surface">SpecGuard</span>
+</a>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors" id="sidebar-collapse-btn" title="Collapse sidebar" type="button">
+<span class="material-symbols-outlined text-[18px]">left_panel_close</span>
+</button>
+</div>
+<!-- Primary Navigation Rows -->
+<div class="flex flex-col gap-1">
+<button class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl bg-surface-container hover:bg-surface-container-high border border-outline-variant text-on-surface font-label-lg text-label-lg transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px] text-primary-container">add</span>
+<span>New chat</span>
+</button>
+<a class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors font-label-lg text-label-lg" href="#">
+<span class="material-symbols-outlined text-[18px]">home</span>
+<span>Home</span>
+</a>
+</div>
+<!-- Search Chats Input -->
+<div class="relative">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none">search</span>
+<input class="w-full pl-9 pr-3 py-1.5 rounded-xl bg-surface-container-lowest border border-outline-variant text-on-surface placeholder-on-surface-variant font-body-sm text-body-sm focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-colors" placeholder="Search chats..." type="text"/>
+</div>
+</div>
+<!-- Recents Chat History List -->
+<div class="flex-1 overflow-y-auto px-3 py-2">
+<div class="px-2 pb-2 font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Recents</div>
+<nav class="flex flex-col gap-0.5">
+<a class="group flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-on-surface bg-surface-container-high/60 font-body-sm text-body-sm truncate" href="#">
+<span class="material-symbols-outlined text-[16px] text-primary-container shrink-0">chat_bubble_outline</span>
+<span class="truncate">Auth middleware race condition</span>
+</a>
+<a class="group flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors font-body-sm text-body-sm truncate" href="#">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant group-hover:text-on-surface shrink-0">chat_bubble_outline</span>
+<span class="truncate">Gemma 4 PR #412 review</span>
+</a>
+<a class="group flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors font-body-sm text-body-sm truncate" href="#">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant group-hover:text-on-surface shrink-0">chat_bubble_outline</span>
+<span class="truncate">Rate limiter edge cases</span>
+</a>
+<a class="group flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors font-body-sm text-body-sm truncate" href="#">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant group-hover:text-on-surface shrink-0">chat_bubble_outline</span>
+<span class="truncate">SQLite migration safety</span>
+</a>
+<a class="group flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors font-body-sm text-body-sm truncate" href="#">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant group-hover:text-on-surface shrink-0">chat_bubble_outline</span>
+<span class="truncate">OAuth2 token refresh flow</span>
+</a>
+</nav>
+</div>
+<!-- Bottom User Profile Card -->
+<div class="p-3 border-t border-outline-variant">
+<button class="w-full flex items-center gap-3 p-2 rounded-xl hover:bg-surface-container transition-colors text-left" type="button">
+<div class="w-8 h-8 rounded-full bg-inverse-primary text-on-surface flex items-center justify-center font-label-md text-label-md font-semibold shrink-0">
+          AR
+        </div>
+<div class="min-w-0 flex-1">
+<div class="font-label-lg text-label-lg text-on-surface truncate">Alex Rivera</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant truncate">alex@specguard.dev</div>
+</div>
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">unfold_more</span>
+</button>
+</div>
+</aside>
+<!-- Main Area -->
+<main class="flex-1 h-full bg-background flex flex-col justify-between min-w-0">
+<!-- Minimal Top Header Bar -->
+<header class="h-14 px-6 border-b border-outline-variant flex items-center justify-between shrink-0">
+<!-- Left: SpecGuard shield logo ONLY -->
+<div class="flex items-center gap-3">
+<button class="hidden p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" id="sidebar-expand-btn" title="Expand sidebar" type="button">
+<span class="material-symbols-outlined text-[18px]">left_panel_open</span>
+</button>
+<div class="w-7 h-7 rounded-lg bg-inverse-primary/20 border border-primary-container/40 flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined text-[18px]">shield</span>
+</div>
+</div>
+<!-- Right: ONLY Model Selector + Thinking Effort Segmented Slider & Badge -->
+<div class="flex items-center gap-4">
+<!-- Gemma 4 Model Selector Dropdown -->
+<div class="relative">
+<button class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container-low hover:bg-surface-container border border-outline-variant text-on-surface font-label-lg text-label-lg transition-colors" id="model-selector-btn" type="button">
+<span id="selected-model-label">Gemma 4 31B</span>
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">expand_more</span>
+</button>
+<div class="hidden absolute right-0 mt-1.5 w-48 rounded-xl bg-surface-container border border-outline-variant py-1 z-30" id="model-dropdown">
+<button class="model-option w-full text-left px-3 py-2 font-body-sm text-body-sm text-on-surface hover:bg-surface-container-high flex items-center justify-between" data-model="Gemma 4 31B" type="button">
+<span>Gemma 4 31B</span>
+<span class="material-symbols-outlined text-[16px] text-primary-container">check</span>
+</button>
+<button class="model-option w-full text-left px-3 py-2 font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface flex items-center justify-between" data-model="Gemma 4 12B" type="button">
+<span>Gemma 4 12B</span>
+<span class="material-symbols-outlined text-[16px] text-primary-container hidden">check</span>
+</button>
+<button class="model-option w-full text-left px-3 py-2 font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface flex items-center justify-between" data-model="Gemma 4 4B" type="button">
+<span>Gemma 4 4B</span>
+<span class="material-symbols-outlined text-[16px] text-primary-container hidden">check</span>
+</button>
+</div>
+</div>
+<!-- 3-level Thinking Effort Segmented Slider + Live Remaining Prompts Badge -->
+<div class="flex items-center gap-2.5">
+<div aria-label="Thinking Effort" class="flex items-center p-0.5 rounded-lg bg-surface-container-low border border-outline-variant" role="group">
+<button class="effort-btn px-2.5 py-1 rounded-md font-label-md text-label-md bg-surface-container-high text-on-surface transition-colors" data-effort="low" data-left="10" type="button">
+              Low 10
+            </button>
+<button class="effort-btn px-2.5 py-1 rounded-md font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-effort="medium" data-left="7" type="button">
+              Medium 7
+            </button>
+<button class="effort-btn px-2.5 py-1 rounded-md font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-effort="high" data-left="5" type="button">
+              High 5
+            </button>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-primary-container/10 border border-primary-container/30 text-primary font-label-md text-label-md" id="remaining-badge">
+            10 left
+          </span>
+</div>
+</div>
+</header>
+<!-- Center Chat Workspace -->
+<section class="flex-1 flex flex-col items-center justify-center px-6 text-center overflow-y-auto">
+<div class="flex flex-col items-center max-w-xl">
+<div class="mb-4">
+<!-- STITCH_THREEJS_START:ANIMATION_5 class="w-40 h-40 bg-transparent" -->
+<div class="w-40 h-40 bg-transparent" style="display:block;">
+<script src="https://ajax.googleapis.com/ajax/libs/threejs/r125/three.min.js"></script>
+<div id="threejs-container-ANIMATION_5" style="width:100%;height:100%"></div>
+<script>
+(function() {
+  const container = document.getElementById('threejs-container-ANIMATION_5');
+  const devicePixelRatio = window.devicePixelRatio || 1;
+  (function() {
+  const container = document.getElementById('threejs-container-ANIMATION_ORB') || (typeof window !== 'undefined' && document.currentScript && document.currentScript.parentElement);
+  const target = typeof container !== 'undefined' && container ? container : document.body;
+  const width = target.clientWidth || 160;
+  const height = target.clientHeight || 160;
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 100);
+  camera.position.z = 3.6;
+
+  const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+  renderer.setSize(width, height);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  target.appendChild(renderer.domElement);
+
+  const ambientLight = new THREE.AmbientLight(0xa8c7fa, 0.8);
+  scene.add(ambientLight);
+
+  const keyLight = new THREE.DirectionalLight(0x58a6ff, 1.8);
+  keyLight.position.set(3, 4, 4);
+  scene.add(keyLight);
+
+  const rimLight = new THREE.PointLight(0x1a73e8, 2.2, 12);
+  rimLight.position.set(-3, -2, 2);
+  scene.add(rimLight);
+
+  const group = new THREE.Group();
+  scene.add(group);
+
+  // Inner luminous cobalt-blue sphere
+  const orbGeo = new THREE.SphereGeometry(0.95, 48, 48);
+  const orbMat = new THREE.MeshPhongMaterial({
+    color: 0x1a73e8,
+    emissive: 0x0d3b7a,
+    emissiveIntensity: 0.65,
+    specular: 0xa8c7fa,
+    shininess: 110
+  });
+  const orbMesh = new THREE.Mesh(orbGeo, orbMat);
+  group.add(orbMesh);
+
+  // Subtle outer atmospheric wireframe halo
+  const haloGeo = new THREE.IcosahedronGeometry(1.18, 2);
+  const haloMat = new THREE.MeshPhongMaterial({
+    color: 0x58a6ff,
+    emissive: 0x58a6ff,
+    emissiveIntensity: 0.35,
+    wireframe: true,
+    transparent: true,
+    opacity: 0.28
+  });
+  const haloMesh = new THREE.Mesh(haloGeo, haloMat);
+  group.add(haloMesh);
+
+  const onResize = () => {
+    const w = target.clientWidth || 160;
+    const h = target.clientHeight || 160;
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    renderer.setSize(w, h);
+  };
+  window.addEventListener('resize', onResize);
+
+  const clock = new THREE.Clock();
+  const animate = () => {
+    requestAnimationFrame(animate);
+    const t = clock.getElapsedTime();
+    orbMesh.rotation.y = t * 0.22;
+    haloMesh.rotation.y = -t * 0.14;
+    haloMesh.rotation.x = Math.sin(t * 0.25) * 0.12;
+    const pulse = 1 + Math.sin(t * 1.4) * 0.03;
+    orbMesh.scale.set(pulse, pulse, pulse);
+    renderer.render(scene, camera);
+  };
+  animate();
+})();
+})();
+</script>
+</div>
+<!-- STITCH_THREEJS_END:ANIMATION_5 -->
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight mb-2">
+          SpecGuard AI
+        </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+          Review pull requests, catch subtle bugs, and verify specs with Gemma 4.
+        </p>
+</div>
+</section>
+<!-- Bottom Rounded Floating Composer -->
+<div class="w-full px-6 shrink-0">
+<div class="max-w-3xl w-full mx-auto mb-6 bg-surface-container-low border border-outline-variant rounded-xl p-3 focus-within:border-primary-container transition-colors">
+<textarea class="w-full bg-transparent border-0 resize-none text-on-surface placeholder-on-surface-variant font-body-md text-body-md focus:ring-0 focus:outline-none p-1" id="chat-composer" placeholder="Ask SpecGuard AI to review a PR, analyze a diff, or check a spec..." rows="2"></textarea>
+<div class="flex items-center justify-between pt-2 mt-1">
+<button class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors font-label-md text-label-md" type="button">
+<span class="material-symbols-outlined text-[18px]">image</span>
+<span>Attach Image</span>
+</button>
+<button class="flex items-center justify-center w-9 h-9 rounded-lg bg-inverse-primary hover:bg-primary-container text-on-surface hover:text-on-primary-container transition-colors" id="send-btn" title="Send message" type="button">
+<span class="material-symbols-outlined text-[18px]">arrow_upward</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+<script>
+    // Sidebar collapse / expand
+    const sidebar = document.getElementById('sidebar');
+    const collapseBtn = document.getElementById('sidebar-collapse-btn');
+    const expandBtn = document.getElementById('sidebar-expand-btn');
+
+    collapseBtn.addEventListener('click', () => {
+      sidebar.classList.add('hidden');
+      expandBtn.classList.remove('hidden');
+    });
+
+    expandBtn.addEventListener('click', () => {
+      sidebar.classList.remove('hidden');
+      expandBtn.classList.add('hidden');
+    });
+
+    // Model selector dropdown
+    const modelBtn = document.getElementById('model-selector-btn');
+    const modelDropdown = document.getElementById('model-dropdown');
+    const selectedModelLabel = document.getElementById('selected-model-label');
+    const modelOptions = document.querySelectorAll('.model-option');
+
+    modelBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      modelDropdown.classList.toggle('hidden');
+    });
+
+    modelOptions.forEach((option) => {
+      option.addEventListener('click', () => {
+        const model = option.getAttribute('data-model');
+        selectedModelLabel.textContent = model;
+        modelOptions.forEach((opt) => {
+          const check = opt.querySelector('.material-symbols-outlined');
+          if (opt === option) {
+            opt.classList.remove('text-on-surface-variant');
+            opt.classList.add('text-on-surface');
+            check.classList.remove('hidden');
+          } else {
+            opt.classList.add('text-on-surface-variant');
+            opt.classList.remove('text-on-surface');
+            check.classList.add('hidden');
+          }
+        });
+        modelDropdown.classList.add('hidden');
+      });
+    });
+
+    document.addEventListener('click', () => {
+      modelDropdown.classList.add('hidden');
+    });
+
+    // Thinking Effort segmented slider
+    const effortBtns = document.querySelectorAll('.effort-btn');
+    const remainingBadge = document.getElementById('remaining-badge');
+
+    effortBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        effortBtns.forEach((b) => {
+          b.classList.remove('bg-surface-container-high', 'text-on-surface');
+          b.classList.add('text-on-surface-variant');
+        });
+        btn.classList.add('bg-surface-container-high', 'text-on-surface');
+        btn.classList.remove('text-on-surface-variant');
+        const left = btn.getAttribute('data-left');
+        remainingBadge.textContent = `${left} left`;
+      });
+    });
+  </script>
+</body></html>

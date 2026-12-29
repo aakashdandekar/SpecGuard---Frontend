@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+
+<html class="dark scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SpecGuard — AI-Powered Specification Verification &amp; Code Review</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "tertiary-fixed-dim": "#45dfa4",
+            "primary-fixed": "#c4e7ff",
+            "on-surface": "#dee2f2",
+            "surface-container-highest": "#303541",
+            "surface-tint": "#7bd0ff",
+            "on-primary-fixed-variant": "#004c69",
+            "on-primary-fixed": "#001e2c",
+            "error-container": "#93000a",
+            "on-error-container": "#ffdad6",
+            "on-tertiary-fixed-variant": "#005137",
+            "surface-container-low": "#171b27",
+            "tertiary-container": "#22c990",
+            "secondary-container": "#2f3aa3",
+            "primary-fixed-dim": "#7bd0ff",
+            "surface-container": "#1b1f2b",
+            "inverse-surface": "#dee2f2",
+            "inverse-on-surface": "#2b303c",
+            "on-secondary-container": "#a8afff",
+            "tertiary": "#4ee6aa",
+            "inverse-primary": "#00668a",
+            "surface-dim": "#0e131e",
+            "surface-bright": "#343946",
+            "primary-container": "#38bdf8",
+            "tertiary-fixed": "#68fcbf",
+            "secondary-fixed-dim": "#bdc2ff",
+            "on-tertiary-container": "#004e35",
+            "outline-variant": "#3e484f",
+            "on-primary": "#00354a",
+            "on-secondary-fixed": "#000767",
+            "surface": "#0e131e",
+            "on-surface-variant": "#bdc8d1",
+            "on-tertiary": "#003825",
+            "surface-container-high": "#252a36",
+            "on-secondary": "#131e8c",
+            "primary": "#8ed5ff",
+            "error": "#ffb4ab",
+            "secondary": "#bdc2ff",
+            "outline": "#87929a",
+            "on-error": "#690005",
+            "background": "#0e131e",
+            "on-tertiary-fixed": "#002114",
+            "surface-variant": "#303541",
+            "on-primary-container": "#004965",
+            "on-secondary-fixed-variant": "#2f3aa3",
+            "surface-container-lowest": "#090e19",
+            "secondary-fixed": "#e0e0ff",
+            "on-background": "#dee2f2"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-xs": "0.25rem",
+            "space-lg": "1.5rem",
+            "space-md": "1rem",
+            "space-xl": "2rem",
+            "space-sm": "0.5rem",
+            "margin": "1.5rem",
+            "gutter": "1rem"
+          },
+          "fontFamily": {
+            "headline-lg": [
+              "Space Grotesk"
+            ],
+            "label-lg": [
+              "JetBrains Mono"
+            ],
+            "body-md": [
+              "Inter"
+            ],
+            "headline-sm": [
+              "Space Grotesk"
+            ],
+            "label-sm": [
+              "JetBrains Mono"
+            ],
+            "headline-md": [
+              "Space Grotesk"
+            ],
+            "display-lg-mobile": [
+              "Space Grotesk"
+            ],
+            "body-sm": [
+              "Inter"
+            ],
+            "body-lg": [
+              "Inter"
+            ],
+            "display-lg": [
+              "Space Grotesk"
+            ],
+            "label-md": [
+              "JetBrains Mono"
+            ]
+          },
+          "fontSize": {
+            "headline-lg": [
+              "32px",
+              {
+                "lineHeight": "40px",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "600"
+              }
+            ],
+            "label-lg": [
+              "13px",
+              {
+                "lineHeight": "18px",
+                "letterSpacing": "0.02em",
+                "fontWeight": "500"
+              }
+            ],
+            "body-md": [
+              "14px",
+              {
+                "lineHeight": "20px",
+                "letterSpacing": "0em",
+                "fontWeight": "400"
+              }
+            ],
+            "headline-sm": [
+              "18px",
+              {
+                "lineHeight": "26px",
+                "letterSpacing": "-0.01em",
+                "fontWeight": "500"
+              }
+            ],
+            "label-sm": [
+              "11px",
+              {
+                "lineHeight": "14px",
+                "letterSpacing": "0.06em",
+                "fontWeight": "500"
+              }
+            ],
+            "headline-md": [
+              "24px",
+              {
+                "lineHeight": "32px",
+                "letterSpacing": "-0.015em",
+                "fontWeight": "500"
+              }
+            ],
+            "display-lg-mobile": [
+              "32px",
+              {
+                "lineHeight": "40px",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "600"
+              }
+            ],
+            "body-sm": [
+              "13px",
+              {
+                "lineHeight": "18px",
+                "letterSpacing": "0em",
+                "fontWeight": "400"
+              }
+            ],
+            "body-lg": [
+              "16px",
+              {
+                "lineHeight": "24px",
+                "letterSpacing": "0em",
+                "fontWeight": "400"
+              }
+            ],
+            "display-lg": [
+              "48px",
+              {
+                "lineHeight": "56px",
+                "letterSpacing": "-0.025em",
+                "fontWeight": "600"
+              }
+            ],
+            "label-md": [
+              "12px",
+              {
+                "lineHeight": "16px",
+                "letterSpacing": "0.04em",
+                "fontWeight": "500"
+              }
+            ]
+          }
+        },
+      },
+    }
+  </script>
+</head>
+<body class="bg-surface text-on-background font-body-md text-body-md antialiased selection:bg-primary-container selection:text-on-primary-container">
+<!-- 1. Top Bar -->
+<header class="sticky top-0 z-50 w-full bg-surface/90 dark:bg-surface/90 backdrop-blur-md border-b border-outline-variant dark:border-outline-variant">
+<div class="flex justify-between items-center w-full max-w-7xl mx-auto px-margin h-16">
+<!-- Brand + Omarchy Status Pill -->
+<div class="flex items-center gap-space-md">
+<a class="flex items-center gap-2.5 group" href="#overview">
+<div class="w-8 h-8 rounded-lg bg-surface-container-low border border-outline-variant flex items-center justify-center group-hover:border-primary/60 transition-colors duration-150">
+<svg aria-hidden="true" fill="none" height="18" viewbox="0 0 24 24" width="18">
+<path d="M12 2L3 7V13C3 17.97 6.84 22.62 12 24C17.16 22.62 21 17.97 21 13V7L12 2Z" stroke="#8ed5ff" stroke-width="1.5"></path>
+<path d="M12 6L7 9V13C7 16.05 9.13 18.88 12 19.8C14.87 18.88 17 16.05 17 13V9L12 6Z" fill="#38bdf8" fill-opacity="0.22" stroke="#38bdf8" stroke-width="1.2"></path>
+</svg>
+</div>
+<span class="font-headline-sm text-headline-sm text-on-surface dark:text-on-surface tracking-tight font-bold">SpecGuard</span>
+</a>
+<div class="hidden sm:flex items-center gap-2 px-2.5 py-1 rounded-lg bg-surface-container-lowest border border-outline-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary animate-pulse"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">v2.4 · SPEC ENGINE</span>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-space-xs">
+<a class="px-3 py-1.5 rounded-lg text-primary dark:text-primary font-label-md text-label-md hover:text-on-surface dark:hover:text-on-surface hover:bg-surface-container-high dark:hover:bg-surface-container-high transition-colors duration-150" href="#overview">Overview</a>
+<a class="px-3 py-1.5 rounded-lg text-on-surface-variant dark:text-on-surface-variant font-label-md text-label-md hover:text-on-surface dark:hover:text-on-surface hover:bg-surface-container-high dark:hover:bg-surface-container-high transition-colors duration-150" href="#mission">Mission</a>
+<a class="px-3 py-1.5 rounded-lg text-on-surface-variant dark:text-on-surface-variant font-label-md text-label-md hover:text-on-surface dark:hover:text-on-surface hover:bg-surface-container-high dark:hover:bg-surface-container-high transition-colors duration-150" href="#about">About</a>
+<a class="px-3 py-1.5 rounded-lg text-on-surface-variant dark:text-on-surface-variant font-label-md text-label-md hover:text-on-surface dark:hover:text-on-surface hover:bg-surface-container-high dark:hover:bg-surface-container-high transition-colors duration-150" href="#architecture">Architecture</a>
+</nav>
+<!-- Trailing Primary CTA -->
+<div class="flex items-center gap-space-sm">
+<button class="hidden lg:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-on-surface-variant font-label-sm text-label-sm hover:border-primary/50 hover:text-on-surface transition-colors duration-150" id="cmd-trigger" type="button">
+<span>⌘K</span>
+</button>
+<a class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary-container text-on-primary-container font-label-md text-label-md font-semibold shadow-[0_0_24px_rgba(56,189,248,0.28)] hover:bg-primary transition-colors duration-150" href="#cta">
+<span>Try SpecGuard AI</span>
+</a>
+</div>
+</div>
+</header>
+<main>
+<!-- 2. Hero Section -->
+<section class="relative overflow-hidden border-b border-outline-variant" id="overview">
+<!-- Atmospheric Radial Light -->
+<div class="pointer-events-none absolute -top-24 left-1/4 w-[640px] h-[420px] rounded-full bg-primary-container/10 blur-3xl"></div>
+<div class="pointer-events-none absolute top-16 right-12 w-[520px] h-[520px] rounded-full bg-secondary-container/20 blur-3xl"></div>
+<div class="max-w-7xl mx-auto px-margin pt-space-xl pb-space-xl lg:pt-16 lg:pb-16">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-center">
+<!-- Left Column -->
+<div class="lg:col-span-6 space-y-space-lg relative z-10">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-surface-container-low border border-outline-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+<span class="font-label-sm text-label-sm text-tertiary">CONTINUOUS SPECIFICATION VERIFICATION</span>
+</div>
+<h1 class="font-display-lg text-display-lg text-on-surface tracking-tight">
+              Verify every line against the spec
+            </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl">
+              SpecGuard autonomously verifies pull requests, API contracts, and architectural invariants against your engineering specifications before a single line is merged.
+            </p>
+<div class="flex flex-wrap items-center gap-space-md pt-space-xs">
+<a class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-primary-container text-on-primary-container font-label-lg text-label-lg font-semibold shadow-[0_0_28px_rgba(56,189,248,0.28)] hover:bg-primary transition-colors duration-150" href="#cta">
+<span>Try SpecGuard AI</span>
+<span class="material-symbols-outlined text-[18px]" data-icon="arrow_forward">arrow_forward</span>
+</a>
+<a class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-transparent border border-outline-variant text-on-surface font-label-lg text-label-lg hover:bg-surface-container-high hover:border-outline transition-colors duration-150" href="#mission">
+<span>Read Mission</span>
+</a>
+</div>
+</div>
+<!-- Right Column: 3D WebGL Visualization Showcase -->
+<div class="lg:col-span-6 relative">
+<div class="relative rounded-xl bg-surface-container-lowest border border-outline-variant overflow-hidden">
+<!-- Subtle radial azure/indigo glow behind 3D canvas -->
+<div class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(56,189,248,0.14),rgba(47,58,163,0.10)_45%,transparent_75%)]"></div>
+<!-- Top Telemetry Bar inside Showcase -->
+<div class="relative z-10 flex items-center justify-between px-4 py-2.5 border-b border-outline-variant bg-surface-container-low/80 backdrop-blur-sm">
+<span class="font-label-sm text-label-sm text-on-surface-variant">CORE // VERIFICATION_ENGINE</span>
+<span class="font-label-sm text-label-sm text-tertiary flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                  LIVE AST STREAM
+                </span>
+</div>
+<div class="relative z-10">
+<!-- STITCH_THREEJS_START:ANIMATION_2 class="w-full h-[520px] bg-transparent" -->
+<div class="w-full h-[520px] bg-transparent" style="display:block;">
+<script src="https://ajax.googleapis.com/ajax/libs/threejs/r125/three.min.js"></script>
+<div id="threejs-container-ANIMATION_2" style="width:100%;height:100%"></div>
+<script>
+(function() {
+  const container = document.getElementById('threejs-container-ANIMATION_2');
+  const devicePixelRatio = window.devicePixelRatio || 1;
+  const width = container.clientWidth || window.innerWidth;
+const height = container.clientHeight || window.innerHeight;
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 1000);
+camera.position.set(0, 0.4, 6.2);
+
+const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+renderer.setSize(width, height);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+container.appendChild(renderer.domElement);
+
+const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
+scene.add(ambientLight);
+
+const azureLight = new THREE.PointLight(0x38bdf8, 2.5, 20);
+azureLight.position.set(4, 3, 4);
+scene.add(azureLight);
+
+const indigoLight = new THREE.PointLight(0x818cf8, 2.0, 20);
+indigoLight.position.set(-4, -3, 3);
+scene.add(indigoLight);
+
+const emeraldLight = new THREE.PointLight(0x34d399, 1.5, 15);
+emeraldLight.position.set(0, 4, -2);
+scene.add(emeraldLight);
+
+const coreGroup = new THREE.Group();
+scene.add(coreGroup);
+
+// Central crystalline verification core
+const coreGeo = new THREE.OctahedronGeometry(1.15, 0);
+const coreMat = new THREE.MeshPhongMaterial({
+  color: 0x0f172a,
+  emissive: 0x0c4a6e,
+  specular: 0x38bdf8,
+  shininess: 100,
+  transparent: true,
+  opacity: 0.88,
+  flatShading: true
+});
+const coreMesh = new THREE.Mesh(coreGeo, coreMat);
+coreGroup.add(coreMesh);
+
+const wireGeo = new THREE.EdgesGeometry(coreGeo);
+const wireMat = new THREE.LineBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.85 });
+const coreWire = new THREE.LineSegments(wireGeo, wireMat);
+coreWire.scale.set(1.01, 1.01, 1.01);
+coreGroup.add(coreWire);
+
+// Inner glowing nucleus
+const innerGeo = new THREE.OctahedronGeometry(0.55, 0);
+const innerMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, wireframe: true, transparent: true, opacity: 0.6 });
+const innerMesh = new THREE.Mesh(innerGeo, innerMat);
+coreGroup.add(innerMesh);
+
+// Orbital rings
+const rings = [];
+const ringConfigs = [
+  { radius: 1.85, tube: 0.015, color: 0x38bdf8, rx: Math.PI / 3, ry: 0.2, speed: 0.005 },
+  { radius: 2.25, tube: 0.012, color: 0x818cf8, rx: -Math.PI / 4, ry: 0.5, speed: -0.004 },
+  { radius: 2.65, tube: 0.01, color: 0x34d399, rx: Math.PI / 2.2, ry: -0.3, speed: 0.003 }
+];
+
+ringConfigs.forEach(cfg => {
+  const rGeo = new THREE.TorusGeometry(cfg.radius, cfg.tube, 16, 100);
+  const rMat = new THREE.MeshBasicMaterial({ color: cfg.color, transparent: true, opacity: 0.65 });
+  const rMesh = new THREE.Mesh(rGeo, rMat);
+  rMesh.rotation.set(cfg.rx, cfg.ry, 0);
+  coreGroup.add(rMesh);
+  rings.push({ mesh: rMesh, speed: cfg.speed });
+});
+
+// Telemetry nodes orbiting
+const nodes = [];
+const nodeGeo = new THREE.SphereGeometry(0.06, 16, 16);
+const nodeColors = [0x38bdf8, 0x818cf8, 0x34d399, 0x38bdf8, 0x818cf8];
+for (let i = 0; i < 5; i++) {
+  const nMat = new THREE.MeshBasicMaterial({ color: nodeColors[i] });
+  const nMesh = new THREE.Mesh(nodeGeo, nMat);
+  coreGroup.add(nMesh);
+  nodes.push({
+    mesh: nMesh,
+    radius: 1.85 + (i % 3) * 0.4,
+    angle: (i / 5) * Math.PI * 2,
+    speed: 0.008 + i * 0.002,
+    yOffset: (i - 2) * 0.35
+  });
+}
+
+let mouseX = 0;
+let mouseY = 0;
+window.addEventListener('mousemove', (e) => {
+  mouseX = (e.clientX / window.innerWidth - 0.5) * 0.6;
+  mouseY = (e.clientY / window.innerHeight - 0.5) * 0.6;
+});
+
+function onResize() {
+  const w = container.clientWidth || window.innerWidth;
+  const h = container.clientHeight || window.innerHeight;
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+  renderer.setSize(w, h);
+}
+window.addEventListener('resize', onResize);
+
+let clock = 0;
+function animate() {
+  requestAnimationFrame(animate);
+  clock += 0.01;
+
+  coreMesh.rotation.y += 0.004;
+  coreMesh.rotation.x = Math.sin(clock * 0.5) * 0.15;
+  coreWire.rotation.copy(coreMesh.rotation);
+
+  innerMesh.rotation.y -= 0.008;
+  innerMesh.rotation.z += 0.005;
+
+  rings.forEach(r => {
+    r.mesh.rotation.z += r.speed;
+  });
+
+  nodes.forEach(n => {
+    n.angle += n.speed;
+    n.mesh.position.x = Math.cos(n.angle) * n.radius;
+    n.mesh.position.z = Math.sin(n.angle) * n.radius;
+    n.mesh.position.y = Math.sin(n.angle * 2) * 0.4 + n.yOffset;
+  });
+
+  coreGroup.rotation.y += (mouseX - coreGroup.rotation.y) * 0.05;
+  coreGroup.rotation.x += (mouseY - coreGroup.rotation.x) * 0.05;
+
+  renderer.render(scene, camera);
+}
+animate();
+})();
+</script>
+</div>
+<!-- STITCH_THREEJS_END:ANIMATION_2 -->
+</div>
+</div>
+</div>
+</div>
+<!-- Omarchy-inspired Telemetry Strip -->
+<div class="mt-space-xl rounded-lg bg-surface-container-lowest border border-outline-variant px-4 py-3 flex flex-wrap items-center justify-between gap-4">
+<div class="flex flex-wrap items-center gap-x-6 gap-y-2 font-label-md text-label-md text-on-surface-variant">
+<span class="flex items-center gap-2 text-on-surface">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+              99.4% Spec Coverage
+            </span>
+<span class="text-outline-variant">|</span>
+<span>&lt;120ms AST Diff</span>
+<span class="text-outline-variant">|</span>
+<span>Zero Drift Policy</span>
+<span class="text-outline-variant">|</span>
+<span class="text-primary">⌘K Quick Launch</span>
+</div>
+<span class="font-label-sm text-label-sm text-outline">SYS.TELEMETRY // NOMINAL</span>
+</div>
+</div>
+</section>
+<!-- 3. Description & Platform Capabilities (#description) -->
+<section class="py-space-xl lg:py-20 border-b border-outline-variant bg-surface-dim" id="description">
+<div class="max-w-7xl mx-auto px-margin space-y-space-xl">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div class="space-y-space-sm">
+<span class="font-label-sm text-label-sm text-primary">CAPABILITIES // MODULAR BENTO</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Precision verification at every stage of the PR</h2>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md">
+            Built for high-velocity engineering teams that refuse to trade architectural integrity for shipping speed.
+          </p>
+</div>
+<!-- Modular Omarchy Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter">
+<!-- Card 1: PR Spec Verification -->
+<div class="rounded-lg bg-surface-container-lowest border border-outline-variant p-space-lg flex flex-col justify-between space-y-space-md hover:border-primary/40 transition-colors duration-150">
+<div class="flex items-center justify-between">
+<span class="material-symbols-outlined text-primary text-[22px]" data-icon="fact_check">fact_check</span>
+<span class="font-label-sm text-label-sm text-tertiary px-2 py-0.5 rounded bg-tertiary/10 border border-tertiary/30">PASS 99.8%</span>
+</div>
+<div class="space-y-space-xs">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">PR Spec Verification</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                Every pull request is parsed against linked RFCs, OpenAPI schemas, and product specs before human review begins.
+              </p>
+</div>
+</div>
+<!-- Card 2: Invariant Contract Enforcement -->
+<div class="rounded-lg bg-surface-container-lowest border border-outline-variant p-space-lg flex flex-col justify-between space-y-space-md hover:border-primary/40 transition-colors duration-150">
+<div class="flex items-center justify-between">
+<span class="material-symbols-outlined text-primary text-[22px]" data-icon="shield_lock">shield_lock</span>
+<span class="font-label-sm text-label-sm text-primary px-2 py-0.5 rounded bg-primary/10 border border-primary/30">STRICT</span>
+</div>
+<div class="space-y-space-xs">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Invariant Contract Enforcement</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                Enforce state-machine transitions, auth boundaries, and rate-limit guarantees deterministically across services.
+              </p>
+</div>
+</div>
+<!-- Card 3: Drift Detection -->
+<div class="rounded-lg bg-surface-container-lowest border border-outline-variant p-space-lg flex flex-col justify-between space-y-space-md hover:border-primary/40 transition-colors duration-150">
+<div class="flex items-center justify-between">
+<span class="material-symbols-outlined text-secondary text-[22px]" data-icon="radar">radar</span>
+<span class="font-label-sm text-label-sm text-secondary px-2 py-0.5 rounded bg-secondary/10 border border-secondary/30">0 DRIFT</span>
+</div>
+<div class="space-y-space-xs">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Drift Detection</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                Detect silent divergence between documented behavior and production codepaths across every commit.
+              </p>
+</div>
+</div>
+<!-- Card 4: Autonomous Patch Synthesis -->
+<div class="rounded-lg bg-surface-container-lowest border border-outline-variant p-space-lg flex flex-col justify-between space-y-space-md hover:border-primary/40 transition-colors duration-150">
+<div class="flex items-center justify-between">
+<span class="material-symbols-outlined text-tertiary text-[22px]" data-icon="auto_fix_high">auto_fix_high</span>
+<span class="font-label-sm text-label-sm text-tertiary px-2 py-0.5 rounded bg-tertiary/10 border border-tertiary/30">1-CLICK</span>
+</div>
+<div class="space-y-space-xs">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Autonomous Patch Synthesis</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                When a contract violation is flagged, SpecGuard synthesizes a minimal, spec-compliant patch ready to apply.
+              </p>
+</div>
+</div>
+</div>
+<!-- Live Code-vs-Spec Diff Preview Card -->
+<div class="rounded-xl bg-surface-container-lowest border border-outline-variant overflow-hidden">
+<div class="flex flex-wrap items-center justify-between gap-4 px-space-lg py-3 border-b border-outline-variant bg-surface-container-low">
+<div class="flex items-center gap-3">
+<span class="font-label-md text-label-md text-on-surface">src/auth/token_validator.ts</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">↔ SPEC-AUTH-042</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-label-sm text-label-sm text-error px-2 py-0.5 rounded bg-error/10 border border-error/30">1 VIOLATION</span>
+<span class="font-label-sm text-label-sm text-tertiary px-2 py-0.5 rounded bg-tertiary/10 border border-tertiary/30">PATCH READY</span>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-outline-variant font-label-md text-label-md">
+<!-- Diff Pane -->
+<div class="lg:col-span-8 p-space-lg space-y-1.5 overflow-x-auto">
+<div class="text-on-surface-variant px-2 py-0.5">  41 | export function verifySessionToken(token: string, clockSkewMs: number) {</div>
+<div class="bg-error/10 text-error border-l-2 border-error px-2 py-0.5">- 42 |   if (token.exp &lt; Date.now()) return { valid: false };</div>
+<div class="bg-tertiary/10 text-tertiary border-l-2 border-tertiary px-2 py-0.5">+ 42 |   if (token.exp + clockSkewMs &lt; Date.now()) return { valid: false, reason: 'EXPIRED' };</div>
+<div class="text-on-surface-variant px-2 py-0.5">  43 |   return { valid: true, subject: token.sub };</div>
+<div class="text-on-surface-variant px-2 py-0.5">  44 | }</div>
+</div>
+<!-- Spec Invariant Annotation Pane -->
+<div class="lg:col-span-4 p-space-lg bg-surface-container-low/50 space-y-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-secondary">INVARIANT CHECK</span>
+<span class="font-label-sm text-label-sm text-tertiary">VERIFIED</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+<strong class="text-on-surface">SPEC-AUTH-042 §3.1:</strong> Token expiration checks must honor <code class="font-label-sm text-primary">clockSkewMs</code> and return structured reason codes.
+              </p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 4. Mission Section (#mission) -->
+<section class="py-20 lg:py-28 border-b border-outline-variant relative overflow-hidden" id="mission">
+<div class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(56,189,248,0.06),transparent_65%)]"></div>
+<div class="max-w-4xl mx-auto px-margin text-center space-y-space-lg relative z-10">
+<span class="font-label-sm text-label-sm text-primary">MISSION // EDITORIAL MANIFESTO</span>
+<h2 class="font-display-lg text-display-lg text-on-surface">
+          Code moves at the speed of AI. Verification must move faster.
+        </h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+          As human and AI-authored codebases scale, silent specification drift becomes the primary source of production regressions and security gaps. SpecGuard exists to make every implementation provably aligned with its architectural contract—so engineering teams ship with quiet authority and zero guesswork.
+        </p>
+</div>
+</section>
+<!-- 5. About & Architecture Section (#about, #architecture) -->
+<section class="py-space-xl lg:py-20 border-b border-outline-variant bg-surface-dim" id="about">
+<div class="max-w-7xl mx-auto px-margin" id="architecture">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-center">
+<!-- Left Column: Philosophy -->
+<div class="lg:col-span-5 space-y-space-lg">
+<div class="space-y-space-sm">
+<span class="font-label-sm text-label-sm text-primary">ABOUT &amp; ARCHITECTURE</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">
+                Built like a compiler. Felt like an instrument.
+              </h2>
+</div>
+<div class="space-y-space-md">
+<div class="p-space-md rounded-lg bg-surface-container-lowest border border-outline-variant space-y-1">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Deterministic First</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                  AST parsing and formal contract checks run before LLM reasoning, guaranteeing reproducible verification results.
+                </p>
+</div>
+<div class="p-space-md rounded-lg bg-surface-container-lowest border border-outline-variant space-y-1">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Zero-Noise Reviews</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                  No stylistic nitpicks. SpecGuard surfaces only provable contract mismatches and architectural regressions.
+                </p>
+</div>
+<div class="p-space-md rounded-lg bg-surface-container-lowest border border-outline-variant space-y-1">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Editor-Native Speed</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                  Sub-120ms incremental diff analysis across monorepos, CI pipelines, and local terminal workflows.
+                </p>
+</div>
+</div>
+</div>
+<!-- Right Column: 3D Interactive Verification Prism -->
+<div class="lg:col-span-7">
+<div class="relative rounded-xl bg-surface-container-lowest border border-outline-variant overflow-hidden">
+<div class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(129,140,248,0.12),rgba(56,189,248,0.08)_50%,transparent_75%)]"></div>
+<!-- Floating JetBrains Mono Layer Callout Badges -->
+<div class="relative z-10 flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 border-b border-outline-variant bg-surface-container-low/80">
+<span class="font-label-sm text-label-sm text-on-surface-variant">ARCHITECTURE // VERIFICATION PRISM</span>
+<div class="flex flex-wrap items-center gap-2">
+<span class="font-label-sm text-label-sm text-primary px-2 py-0.5 rounded bg-primary/10 border border-primary/30">01. Specification Layer</span>
+<span class="font-label-sm text-label-sm text-secondary px-2 py-0.5 rounded bg-secondary/10 border border-secondary/30">02. AST &amp; Diff Analyzer</span>
+<span class="font-label-sm text-label-sm text-tertiary px-2 py-0.5 rounded bg-tertiary/10 border border-tertiary/30">03. Verified Runtime</span>
+</div>
+</div>
+<div class="relative z-10">
+<!-- STITCH_THREEJS_START:ANIMATION_3 class="w-full h-[420px] bg-transparent" -->
+<div class="w-full h-[420px] bg-transparent" style="display:block;">
+<script src="https://ajax.googleapis.com/ajax/libs/threejs/r125/three.min.js"></script>
+<div id="threejs-container-ANIMATION_3" style="width:100%;height:100%"></div>
+<script>
+(function() {
+  const container = document.getElementById('threejs-container-ANIMATION_3');
+  const devicePixelRatio = window.devicePixelRatio || 1;
+  const width = container.clientWidth || window.innerWidth;
+const height = container.clientHeight || window.innerHeight;
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(40, width / height, 0.1, 1000);
+camera.position.set(3.2, 2.4, 4.8);
+camera.lookAt(0, 0, 0);
+
+const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+renderer.setSize(width, height);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+container.appendChild(renderer.domElement);
+
+const ambient = new THREE.AmbientLight(0xffffff, 0.7);
+scene.add(ambient);
+
+const dirLight = new THREE.DirectionalLight(0x38bdf8, 1.5);
+dirLight.position.set(5, 8, 5);
+scene.add(dirLight);
+
+const prismGroup = new THREE.Group();
+scene.add(prismGroup);
+
+const layers = [
+  { y: 1.05, color: 0x38bdf8, opacity: 0.22, edgeColor: 0x38bdf8 }, // Specification Layer
+  { y: 0.0,  color: 0x818cf8, opacity: 0.22, edgeColor: 0x818cf8 }, // AST & Diff Analyzer
+  { y: -1.05, color: 0x34d399, opacity: 0.22, edgeColor: 0x34d399 } // Verified Runtime
+];
+
+const layerMeshes = [];
+layers.forEach((l, idx) => {
+  const geo = new THREE.BoxGeometry(2.6, 0.22, 2.6);
+  const mat = new THREE.MeshPhongMaterial({
+    color: l.color,
+    emissive: l.color,
+    emissiveIntensity: 0.25,
+    transparent: true,
+    opacity: l.opacity,
+    shininess: 90
+  });
+  const mesh = new THREE.Mesh(geo, mat);
+  mesh.position.y = l.y;
+
+  const edges = new THREE.EdgesGeometry(geo);
+  const line = new THREE.LineSegments(edges, new THREE.LineBasicMaterial({ color: l.edgeColor, transparent: true, opacity: 0.9 }));
+  mesh.add(line);
+
+  prismGroup.add(mesh);
+  layerMeshes.push({ mesh, baseY: l.y, offset: idx * 1.2 });
+});
+
+// Vertical data beams connecting the 3 layers
+const beamGeo = new THREE.CylinderGeometry(0.015, 0.015, 2.3, 8);
+const beamMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.5 });
+const positions = [[-0.9, -0.9], [0.9, -0.9], [-0.9, 0.9], [0.9, 0.9]];
+positions.forEach(([x, z]) => {
+  const beam = new THREE.Mesh(beamGeo, beamMat);
+  beam.position.set(x, 0, z);
+  prismGroup.add(beam);
+});
+
+let targetRotY = 0;
+window.addEventListener('mousemove', (e) => {
+  targetRotY = (e.clientX / window.innerWidth - 0.5) * 0.5;
+});
+
+function onResize() {
+  const w = container.clientWidth || window.innerWidth;
+  const h = container.clientHeight || window.innerHeight;
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+  renderer.setSize(w, h);
+}
+window.addEventListener('resize', onResize);
+
+let t = 0;
+function animate() {
+  requestAnimationFrame(animate);
+  t += 0.015;
+  prismGroup.rotation.y += 0.003 + (targetRotY - prismGroup.rotation.y) * 0.02;
+  layerMeshes.forEach(item => {
+    item.mesh.position.y = item.baseY + Math.sin(t + item.offset) * 0.06;
+  });
+  renderer.render(scene, camera);
+}
+animate();
+})();
+</script>
+</div>
+<!-- STITCH_THREEJS_END:ANIMATION_3 -->
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 6. Closing CTA Banner -->
+<section class="py-space-xl lg:py-20 relative overflow-hidden" id="cta">
+<div class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(56,189,248,0.10),transparent_65%)]"></div>
+<div class="max-w-5xl mx-auto px-margin relative z-10">
+<div class="rounded-xl bg-surface-container-lowest border border-outline-variant p-space-xl text-center space-y-space-lg">
+<span class="font-label-sm text-label-sm text-tertiary">READY TO DEPLOY // ZERO DRIFT</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Ready to eliminate spec drift?</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-xl mx-auto">
+            Connect your repository in under two minutes and verify your next pull request against your living specifications.
+          </p>
+<div class="pt-space-xs">
+<a class="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-primary-container text-on-primary-container font-label-lg text-label-lg font-semibold shadow-[0_0_28px_rgba(56,189,248,0.28)] hover:bg-primary transition-colors duration-150" href="#overview">
+<span>Try SpecGuard AI</span>
+<span class="material-symbols-outlined text-[18px]" data-icon="arrow_forward">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Minimal Footer -->
+<footer class="bg-surface dark:bg-surface border-t border-outline-variant dark:border-outline-variant">
+<div class="flex flex-col sm:flex-row justify-between items-center gap-4 w-full max-w-7xl mx-auto px-margin py-space-lg">
+<span class="font-body-sm text-body-sm text-on-surface-variant">© 2025 SpecGuard. All rights reserved.</span>
+<nav aria-label="Footer Navigation" class="flex flex-wrap items-center gap-space-md">
+<a class="text-on-surface-variant dark:text-on-surface-variant font-label-sm text-label-sm hover:text-on-surface dark:hover:text-on-surface transition-colors duration-150" href="#overview">Overview</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-label-sm text-label-sm hover:text-on-surface dark:hover:text-on-surface transition-colors duration-150" href="#mission">Mission</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-label-sm text-label-sm hover:text-on-surface dark:hover:text-on-surface transition-colors duration-150" href="#about">About</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-label-sm text-label-sm hover:text-on-surface dark:hover:text-on-surface transition-colors duration-150" href="#architecture">Architecture</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-label-sm text-label-sm hover:text-on-surface dark:hover:text-on-surface transition-colors duration-150" href="#description">Security</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-label-sm text-label-sm hover:text-on-surface dark:hover:text-on-surface transition-colors duration-150" href="#cta">Terms</a>
+</nav>
+</div>
+</footer>
+<script>
+    document.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        const cta = document.getElementById('cta');
+        if (cta) cta.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  </script>
+</body></html>
